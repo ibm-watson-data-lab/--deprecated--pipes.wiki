@@ -1,0 +1,1 @@
+Document how data pipes use bunyan module to capture pipe runs log, how it's attached to the cloudant db and how to read it back.
