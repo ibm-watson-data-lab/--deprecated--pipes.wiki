@@ -1,0 +1,1 @@
+Document how data pipe use the IBM single sign-on service to secure the application
