@@ -27,6 +27,23 @@ There is however another issue with this flow: some service instances like DataW
 **A word about how to set configuration parameters**  
 There are 2 ways to set configuration parameters:  
 1. Use environment variables. For example, on linux you can use "export VAR=value" or on Windows "set VAR=value"  
-2. Use nconfig json configuration file.
+2. Use nconfig json configuration file (see [this page](https://github.com/ibm-cds-labs/pipes/wiki/Increase-your-developer-productivity-on-Bluemix) for more information on this method)  
 
+**On to the configuration steps**  
+(Note: we'll use the nconfig method, but you could as easily use the environment variables method to do this step)  
+In the Bluemix instance, go to the Environment Variables page for the pipe app. From there:  
+1. Go to User Defined tab and add the following: START_PROXY=true. The app will restart automatically. 
+2. Go to the VCAP_SERVICES tab and click on the copy icon on the top right (we'll use taht in the step below)
+
+In your local environment:  
+1. Create a folder of your choice (e.g. /Users/dtaieb/pipeConfig ) on your local drive (note: this folder is private to your environment, make sure to separate it from the project directory so you don't accidentally commit the data into a source repository). 
+2. Create a file called vcap.json in the private folder and paste the content of the VCAP_SERVICES you copied from the step above.
+3. Create a file called pipes.json in the same directory with the following contents:  
+``` javascript
+{
+	"USE_PROXY": "https://mypipes.mybluemix.net",   //Route for your app on Bluemix
+	"DEV_PORT" : 8082,    //Local port for your app running locally
+        "HOME": "/User/dtaieb", //Or any other home directory as appropriate
+}
+`
 
