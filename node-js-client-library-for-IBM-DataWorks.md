@@ -3,3 +3,15 @@ Simple Data Pipes is using the DataWorks DataLoad APIs to programmatically creat
 _Note: At this time, the client library is embedded in the Simple Data Pipe project, but the goal is to move it to its own repo very soon._  
 This post provide documentation on how to use the DataWorks client library for Nodejs.
 
+**How to use the library ** 
+```javascript
+var dataworks = require("dataworks");
+var dwInstance = new dataworks();
+dwInstance.listActivities( function( err, activities ){
+   if ( err ){
+	console.log( "Unable to get list of activities: " + err );
+	return callback( err );
+   }
+   console.log( "activities: " + require('util').inspect( activities ) );
+});
+```
