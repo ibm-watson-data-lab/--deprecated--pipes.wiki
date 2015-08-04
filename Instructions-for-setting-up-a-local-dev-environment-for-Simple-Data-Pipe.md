@@ -45,12 +45,12 @@ In your local environment:
 	"DEV_PORT" : 8082,    //Local port for your app running locally
         "HOME": "/User/dtaieb", //Or any other home directory as appropriate
 }
-```
+```  
 4. Export the following variable: NODE_CONFIG=<path to your private directory> e.g. NODE_CONFIG=/Users/dtaieb/pipeConfig  
 
 That's it, you can now run the app locally using the following command (from the root folder of the local pipes projects)  
 `
   node server
-`
+`  
 If all goes well, you should be able to access the pipes projects using https://localhost:8082 address on your favorite browser. The application will use the services you've deployed on your Bluemix instance.
 You can then debug your node application using node_inspector (more info on node-inspector [here](https://github.com/node-inspector/node-inspector) )
