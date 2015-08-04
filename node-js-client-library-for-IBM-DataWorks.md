@@ -1,1 +1,5 @@
-Documentation for the node js client library for IBM DataWorks
+**Introduction**  
+Simple Data Pipes is using the DataWorks DataLoad APIs to programmatically create activities for moving data from Cloudant to DashDB (Swagger documentation [here](https://www.ng.bluemix.net/docs/api/content/api/dataworks/data-load/index.html)). In the course of building this project, we realized that there no DataWorks client library for nodejs existed, so we took this opportunity to start one. 
+_Note: At this time, the client library is embedded in the Simple Data Pipe project, but the goal is to move it to its own repo very soon._  
+This post provide documentation on how to use the DataWorks client library for Nodejs.
+
