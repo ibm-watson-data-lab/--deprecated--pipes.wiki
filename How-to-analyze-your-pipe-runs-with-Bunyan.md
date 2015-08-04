@@ -16,3 +16,17 @@ The scenario is as follow: You attempted to perform a pipe run and something wen
 7. Click on the View Attachments dropdown button and right-click on run.log menu. Then click on the Save Link As... menu. This will download the file in a directory of your choice.  
 8. The next step will be to use the Bunyan CLI tool to analyze run.log.  
 
+**Analyze run.log**  
+If you have not already done so, install Bunyan on your local machine using these simple steps:  
+`
+ npm install bunyan -g  (Note: use sudo if you are on a linux based system like mac OS)
+`  
+You can view the entire log in pretty print using the following command:  
+`
+ bunyan <path_to_run.log>
+`
+
+You can also filter the log to only view errors using the following command:  
+`
+ bunyan <path_to_run.log> -l error (Note: you can use any log level you want e.g. info, warning, etc...)
+`  
