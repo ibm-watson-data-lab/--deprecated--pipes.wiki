@@ -5,7 +5,7 @@ In this post, we'll discuss how the Simple Data Pipe leverages the Bunyan nodejs
 Bunyan is a simple and fast JSON logging library for node.js services. It can be configured to output the data to streams that can be stored anywhere. Simple Data pipes is using this library to capture log information about a particular run, then attach the report to the pipe run document stored in the pipe_db Cloudant database. This logging framework support many log levels: trace, debug, info, warning, error.  
 Bunyan also provide a CLI utility to view the log in a pretty formatted manner with the ability to filter by logging group and level. See [https://github.com/trentm/node-bunyan](https://github.com/trentm/node-bunyan) for more information.  
 
-**How to locate the log for a particular run **  
+**How to locate the log for a particular run**  
 The scenario is as follow: You attempted to perform a pipe run and something went wrong. You now need to locate the log, download it from the pipe_db Cloudant database and analyze it for troubleshooting.  
 1. Locate the log: Go to bluemix and click on your pipe app instance  
 2. Click on the pipe-cloudant-service box to open the Cloudant dashboard, then click on the Launch button  
