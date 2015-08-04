@@ -7,6 +7,23 @@ This post provide documentation on how to use the DataWorks client library for N
 ```javascript
 var dataworks = require("dataworks");
 var dwInstance = new dataworks();
+...
+```  
+
+Let's take a deeper look at what's happening behind the "var dwInstance = new dataworks();" code.  
+By default the library will automatically try to find a service bound to the application using a regular expression that contains the word "dataworks" in its name. If you know the service you want to bind to, you can always pass it as an option object like so: 
+```javascript  
+var dwInstance = new dataworks({dwServiceName: "myDataWorksServiceName"});
+```  
+Once the DataWorks service is found in the VCAP_SERVICES, the library will extract the credential information (url, userid, password) and use it in all subsequent api calls.  
+Note: 
+* This work exactly the same when running locally.  
+* If you use the START_PROXY=true env variable, the library will automatically start a proxy using the /proxy context root (see [https://github.com/ibm-cds-labs/pipes/wiki/Instructions-for-setting-up-a-local-dev-environment-for-Simple-Data-Pipe](https://github.com/ibm-cds-labs/pipes/wiki/Instructions-for-setting-up-a-local-dev-environment-for-Simple-Data-Pipe) for more information on how to configure your local environment for using the proxy.  
+
+**listActivities API**  
+All these APIs use the callback pattern i.e. you pass a callback function that get an error object and an array of activities as arguments.
+
+```javascript
 dwInstance.listActivities( function( err, activities ){
    if ( err ){
 	console.log( "Unable to get list of activities: " + err );
@@ -17,9 +34,4 @@ dwInstance.listActivities( function( err, activities ){
 ...
 ```  
 
-Let's take a deeper look at what's happening behind the "var dwInstance = new dataworks();" code.  
-By default the library will automatically try to find a service bound to the application using a regular expression that contains the word "dataworks" in its name. If you know the service you want to bind to, you can always pass it as an option object like so: 
-```javascript  
-var dwInstance = new dataworks({dwServiceName: "myDataWorksServiceName"});
-```  
-Once the DataWorks service is found, 
+**getActivity API**  
