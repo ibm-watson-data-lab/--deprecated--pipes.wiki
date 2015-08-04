@@ -131,3 +131,27 @@ Monitor an activity run by its id.
 });
 ...
 ```  
+
+**listActivityRuns API**  
+List all activity runs for a specified activity
+```javascript
+dwInstance.listActivityRuns( activityId, function( err, activityRuns ){
+   if ( err ){
+	return console.log( "Unable to get activity runs for activity id %s : %s", activityId, err );
+   }
+   console.log( "List of activity runs: %s" + require('util').inspect( activityRuns ) );
+});
+...
+```  
+
+**deleteActivityRun API**  
+Delete an activity run by its id
+```javascript
+dwInstance.deleteActivityRun( activityId, activityRunId, function( err ){
+   if ( err ){
+	return console.log( "Unable to delete activity run for id %s and activity id %s : %s", activityRunId, activityId, err );
+   }
+   console.log( "Successfully deleted activity Run id %s", activityRunId );
+});
+...
+```  
