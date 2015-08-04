@@ -37,7 +37,43 @@ In the Bluemix instance, go to the Environment Variables page for the pipe app. 
 
 In your local environment:  
 1. Create a folder of your choice (e.g. /Users/dtaieb/pipeConfig ) on your local drive (note: this folder is private to your environment, make sure to separate it from the project directory so you don't accidentally commit the data into a source repository).  
-2. Create a file called vcap.json in the private folder and paste the content of the VCAP_SERVICES you copied from the step above.  
+2. Create a file called vcap.json in the private folder, create a JSON structure that has a field named DEV_VCAP_CONFIG with a value corresponding to the content of the VCAP_SERVICES you copied from the step above. eg:   
+```javascript
+{"DEV_VCAP_CONFIG":
+{
+   "cloudantNoSQLDB": [
+      {
+         "name": "pipes-cloudant-service",
+         "label": "cloudantNoSQLDB",
+         "plan": "Shared",
+         "credentials": {
+            ...
+         }
+      }
+   ],
+   "dashDB": [
+      {
+         "name": "pipes-dashdb-service",
+         "label": "dashDB",
+         "plan": "Entry",
+         "credentials": {
+            ...
+         }
+      }
+   ],
+   "DataWorks": [
+      {
+         "name": "pipes-dataworks-service",
+         "label": "DataWorks",
+         "plan": "free",
+         "credentials": {
+           ...
+         }
+      }
+   ]
+}
+}
+```  
 3. Create a file called pipes.json in the same directory with the following contents:  
 ``` javascript
 {
