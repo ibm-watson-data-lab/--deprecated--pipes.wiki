@@ -52,7 +52,7 @@ dwInstance.getActivityByName( activityName, function( err, activity ){
    if ( err ){
 	return console.log( "Unable to get activity for name %s : %s", activityName, err );
    }
-   console.log( "activity: %s" + require('util').inspect( activity ) );
+   console.log( "activity: %s", require('util').inspect( activity ) );
 });
 ...
 ```  
@@ -89,7 +89,7 @@ Note: this library uses a factory to facilitate the creation of connections. At 
 	if ( err ){
 		return console.log("Unable to create activity: %s", err);
 	}
-	console.log("SuccessFully created a new activity: " + util.inspect( activity, { showHidden: true, depth: null } ) );
+	console.log("SuccessFully created a new activity: %s", util.inspect( activity, { showHidden: true, depth: null } ) );
   });
 ...
 ```  
@@ -101,7 +101,7 @@ dwInstance.runActivity( activityId, function( err, activityRun ){
    if ( err ){
 	return console.log( "Unable to run activity for id %s : %s", activityId, err );
    }
-   console.log( "activity successfully run: %s" + require('util').inspect( activityRun ) );
+   console.log( "activity successfully run: %s", require('util').inspect( activityRun ) );
 });
 ...
 ```  
@@ -122,11 +122,11 @@ Monitor an activity run by its id.
 	    if ( dwInstance.isFinished( activityRun.status ) ){   //Query whether the activity is finished
 		 return console.log("ActivityRun complete");
 	    }
-            console.log( "Activity Running: " + util.inspect( activityRun, { showHidden: true, depth: null } ));
+            console.log( "Activity Running: %s", util.inspect( activityRun, { showHidden: true, depth: null } ));
 	    setTimeout( monitor, 5000 ); //Poll again in 5s
 	})
    };
-   console.log("SuccessFully submitted a activity for running. Waiting for results...: " + util.inspect( activityRun, { showHidden: true, depth: null } ) );
+   console.log("SuccessFully submitted a activity for running. Waiting for results...: %s", util.inspect( activityRun, { showHidden: true, depth: null } ) );
    setTimeout( monitor, 5000 );
 });
 ...
@@ -139,7 +139,7 @@ dwInstance.listActivityRuns( activityId, function( err, activityRuns ){
    if ( err ){
 	return console.log( "Unable to get activity runs for activity id %s : %s", activityId, err );
    }
-   console.log( "List of activity runs: %s" + require('util').inspect( activityRuns ) );
+   console.log( "List of activity runs: %s", require('util').inspect( activityRuns ) );
 });
 ...
 ```  
