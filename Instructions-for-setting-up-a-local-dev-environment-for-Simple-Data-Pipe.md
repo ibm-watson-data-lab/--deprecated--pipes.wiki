@@ -25,7 +25,8 @@ The application will bind to the services at runtime and call various apis with 
 There is however another issue with this flow: some service instances like DataWorks use endpoints with private Softlayer IPs which can only be reached when running on Bluemix. To circumvent this problem, the DataWorks nodejs client library can be configured to automatically run a proxy that will automatically read the service definition and proxy the request as appropriate. We'll go into more details in a future blog, but for now I'll show the configuration variable needed to start the proxy on Bluemix and use it in the local environment.
 
 **A word about how to set configuration parameters**  
-There are 2 ways to set configuration parameters:
-1. 
+There are 2 ways to set configuration parameters:  
+1. Use environment variables. For example, on linux you can use "export VAR=value" or on Windows "set VAR=value"  
+2. Use nconfig json configuration file.
 
 
