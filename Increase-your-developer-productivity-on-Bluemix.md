@@ -1,0 +1,1 @@
+Page that explains how to use the various helper functions to boost your productivity when working on Bluemix
