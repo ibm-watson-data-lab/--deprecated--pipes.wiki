@@ -57,3 +57,39 @@ dwInstance.getActivityByName( activityName, function( err, activity ){
 ...
 ```  
 
+**deleteActivity API**  
+Delete an activity by its id
+```javascript
+dwInstance.deleteActivity( activityId, function( err ){
+   if ( err ){
+	return console.log( "Unable to delete activity for id %s : %s", activityId, err );
+   }
+   console.log( "activity successfully deleted" );
+});
+...
+```  
+
+**createActivity API**  
+Create a new activity by specifying the source and target connection.  
+Note: this library uses a factory to facilitate the creation of connections. At this time, only Cloudant and DashDB are supported
+```javascript
+  var srcConnection = dwInstance.newConnection("cloudant");  //Create a source connection for cloudant
+  srcConnection.setDbName( "sf_campaign__c" );   //Set the cloudant db name for the source connection
+  srcConnection.addTable( {
+     name: "sf_campaign__c".toUpperCase()
+  });   //Specify the table
+  var targetConnection = dwInstance.newConnection("dashDB"); //Create a target connection for dashDB
+  targetConnection.setSourceConnection( srcConnection ); //Simply set the associated source connection
+  dwInstance.createActivity({
+	name: "test",
+	desc: "Test instance",
+	srcConnection: srcConnection,
+	targetConnection: targetConnection
+  }, function( err, activity ){
+	if ( err ){
+		return console.log("Unable to create activity: %s", err);
+	}
+	console.log("SuccessFully created a new activity: " + util.inspect( activity, { showHidden: true, depth: null } ) );
+  });
+...
+```  
