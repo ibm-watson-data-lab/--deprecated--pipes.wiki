@@ -31,8 +31,8 @@ There are 2 ways to set configuration parameters:
 
 **On to the configuration steps**  
 (Note: we'll use the nconfig method, but you could as easily use the environment variables method to do this step)  
-In the Bluemix instance, go to the Environment Variables page for the pipe app. From there:  
-1. Go to User Defined tab and add the following: START_PROXY=true. The app will restart automatically. 
+In the Bluemix instance, go to the Environment Variables page for the pipe app. From there: 
+1. Go to User Defined tab and add the following: START_PROXY=true. The app will restart automatically.  
 2. Go to the VCAP_SERVICES tab and click on the copy icon on the top right (we'll use taht in the step below)  
 
 In your local environment:  
@@ -45,7 +45,7 @@ In your local environment:
 	"DEV_PORT" : 8082,    //Local port for your app running locally
         "HOME": "/User/dtaieb", //Or any other home directory as appropriate
 }
-`
+```
 4. Export the following variable: NODE_CONFIG=<path to your private directory> e.g. NODE_CONFIG=/Users/dtaieb/pipeConfig  
 
 That's it, you can now run the app locally using the following command (from the root folder of the local pipes projects)  
