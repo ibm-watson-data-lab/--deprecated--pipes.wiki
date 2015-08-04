@@ -33,11 +33,11 @@ There are 2 ways to set configuration parameters:
 (Note: we'll use the nconfig method, but you could as easily use the environment variables method to do this step)  
 In the Bluemix instance, go to the Environment Variables page for the pipe app. From there:  
 1. Go to User Defined tab and add the following: START_PROXY=true. The app will restart automatically. 
-2. Go to the VCAP_SERVICES tab and click on the copy icon on the top right (we'll use taht in the step below)
+2. Go to the VCAP_SERVICES tab and click on the copy icon on the top right (we'll use taht in the step below)  
 
 In your local environment:  
-1. Create a folder of your choice (e.g. /Users/dtaieb/pipeConfig ) on your local drive (note: this folder is private to your environment, make sure to separate it from the project directory so you don't accidentally commit the data into a source repository). 
-2. Create a file called vcap.json in the private folder and paste the content of the VCAP_SERVICES you copied from the step above.
+1. Create a folder of your choice (e.g. /Users/dtaieb/pipeConfig ) on your local drive (note: this folder is private to your environment, make sure to separate it from the project directory so you don't accidentally commit the data into a source repository).  
+2. Create a file called vcap.json in the private folder and paste the content of the VCAP_SERVICES you copied from the step above.  
 3. Create a file called pipes.json in the same directory with the following contents:  
 ``` javascript
 {
@@ -46,4 +46,11 @@ In your local environment:
         "HOME": "/User/dtaieb", //Or any other home directory as appropriate
 }
 `
+4. Export the following variable: NODE_CONFIG=<path to your private directory> e.g. NODE_CONFIG=/Users/dtaieb/pipeConfig  
 
+That's it, you can now run the app locally using the following command (from the root folder of the local pipes projects)  
+`
+  node server
+`
+If all goes well, you should be able to access the pipes projects using https://localhost:8082 address on your favorite browser. The application will use the services you've deployed on your Bluemix instance.
+You can then debug your node application using node_inspector (more info on node-inspector [here](https://github.com/node-inspector/node-inspector) )
