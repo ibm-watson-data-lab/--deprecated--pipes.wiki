@@ -93,3 +93,41 @@ Note: this library uses a factory to facilitate the creation of connections. At 
   });
 ...
 ```  
+
+**runActivity API**  
+Run an activity by its id.
+```javascript
+dwInstance.runActivity( activityId, function( err, activityRun ){
+   if ( err ){
+	return console.log( "Unable to run activity for id %s : %s", activityId, err );
+   }
+   console.log( "activity successfully run: %s" + require('util').inspect( activityRun ) );
+});
+...
+```  
+
+**monitorActivityRun API**  
+Monitor an activity run by its id.
+```javascript
+  dwInstance.runActivity( activityId, function( err, activityRun ){
+   if ( err ){
+	return console.log( "Unable to run activity for id %s : %s", activityId, err );
+   }
+		
+   var monitor = function(){
+       dwInstance.monitorActivityRun( activityId, activityRun.id, function( err, activityRun ){
+            if ( err ){
+	        return console.log("Error retrieving activity run details %s", err );
+	    }
+	    if ( dwInstance.isFinished( activityRun.status ) ){   //Query whether the activity is finished
+		 return console.log("ActivityRun complete");
+	    }
+            console.log( "Activity Running: " + util.inspect( activityRun, { showHidden: true, depth: null } ));
+	    setTimeout( monitor, 5000 ); //Poll again in 5s
+	})
+   };
+   console.log("SuccessFully submitted a activity for running. Waiting for results...: " + util.inspect( activityRun, { showHidden: true, depth: null } ) );
+   setTimeout( monitor, 5000 );
+});
+...
+```  
