@@ -26,12 +26,34 @@ All these APIs use the callback pattern i.e. you pass a callback function that g
 ```javascript
 dwInstance.listActivities( function( err, activities ){
    if ( err ){
-	console.log( "Unable to get list of activities: " + err );
-	return callback( err );
+	return console.log( "Unable to get list of activities: %s", err );
    }
-   console.log( "activities: " + require('util').inspect( activities ) );
+   console.log( "activities: %s", require('util').inspect( activities ) );
 });
 ...
 ```  
 
 **getActivity API**  
+Query an activity by its id
+```javascript
+dwInstance.getActivity( activityId, function( err, activity ){
+   if ( err ){
+	return console.log( "Unable to get activity for id %s : %s", activityId, err );
+   }
+   console.log( "activity: %s", require('util').inspect( activity ) );
+});
+...
+```  
+
+**getActivityByName API**  
+Query an activity by its name. Note: return value can be null
+```javascript
+dwInstance.getActivityByName( activityName, function( err, activity ){
+   if ( err ){
+	return console.log( "Unable to get activity for name %s : %s", activityName, err );
+   }
+   console.log( "activity: %s" + require('util').inspect( activity ) );
+});
+...
+```  
+
