@@ -1,27 +1,36 @@
-**Introduction**  
-Simple Data Pipes is using the DataWorks DataLoad APIs to programmatically create activities for moving data from Cloudant to DashDB (Swagger documentation [here](https://www.ng.bluemix.net/docs/api/content/api/dataworks/data-load/index.html)). In the course of building this project, we realized that there no DataWorks client library for nodejs existed, so we took this opportunity to start one.  
-_Note: At this time, the client library is embedded in the Simple Data Pipe project, but the goal is to move it to its own repo very soon._  
-This post provide documentation on how to use the DataWorks client library for Nodejs.
+Introduction
+------------
+[The Simple Data Pipe example app](https://developer.ibm.com/clouddataservices/simple-data-pipe/) is using the DataWorks DataLoad APIs to programmatically create activities for moving data from Cloudant to DashDB. (See the documentation [here](https://www.ng.bluemix.net/docs/api/content/api/dataworks/data-load/index.html).) In the course of building our project, we realized that DataWorks did not have a client library for Node.js, so we took this opportunity to start one.
 
-**How to use the library** 
+_Note: Currently, the client library is embedded in the Simple Data Pipe project, but the goal is to move it to its own repo very soon._
+
+This post provides documentation on how to use our DataWorks client library for Node.js.
+
+How to use the library
+----------------------
 ```javascript
 var dataworks = require("dataworks");
 var dwInstance = new dataworks();
 ...
 ```  
 
-Let's take a deeper look at what's happening behind the "var dwInstance = new dataworks();" code.  
-By default the library will automatically try to find a service bound to the application using a regular expression that contains the word "dataworks" in its name. If you know the service you want to bind to, you can always pass it as an option object like so: 
+Let's take a deeper look at what's happening behind the `var dwInstance = new dataworks();` code.
+
+By default the library will automatically try to find a service bound to the application using a regular expression that contains the word "dataworks" in its name. If you know the service you want to bind to, you can always pass it as an option object like so:
+
 ```javascript  
 var dwInstance = new dataworks({dwServiceName: "myDataWorksServiceName"});
-```  
-Once the DataWorks service is found in the VCAP_SERVICES, the library will extract the credential information (url, userid, password) and use it in all subsequent api calls.  
-Note: 
-* This work exactly the same when running locally.  
-* If you use the START_PROXY=true env variable, the library will automatically start a proxy using the /proxy context root (see [https://github.com/ibm-cds-labs/pipes/wiki/Instructions-for-setting-up-a-local-dev-environment-for-Simple-Data-Pipe](https://github.com/ibm-cds-labs/pipes/wiki/Instructions-for-setting-up-a-local-dev-environment-for-Simple-Data-Pipe) for more information on how to configure your local environment for using the proxy.  
+```
 
-**listActivities API**  
-All these APIs use the callback pattern i.e. you pass a callback function that get an error object and an array of activities as arguments.
+Once the DataWorks service is found in Bluemix's VCAP_SERVICES environment variable, the library will extract the credential information (url, userid, password) and use it in all subsequent API calls.
+  
+_Note:_
+
+* _This work exactly the same when running locally._
+* _If you use the `START_PROXY=true` env variable, the library will automatically start a proxy using the `/proxy` context root. (See [https://github.com/ibm-cds-labs/pipes/wiki/Instructions-for-setting-up-a-local-dev-environment-for-Simple-Data-Pipe](https://github.com/ibm-cds-labs/pipes/wiki/Instructions-for-setting-up-a-local-dev-environment-for-Simple-Data-Pipe) for more information on how to configure your local environment for using the proxy)._
+
+####listActivities API####
+All these APIs use the callback pattern, i.e., you pass a callback function that takes an error object and an array of activities as arguments.
 
 ```javascript
 dwInstance.listActivities( function( err, activities ){
@@ -33,8 +42,9 @@ dwInstance.listActivities( function( err, activities ){
 ...
 ```  
 
-**getActivity API**  
-Query an activity by its id
+####getActivity API####
+Query an activity by its id:
+
 ```javascript
 dwInstance.getActivity( activityId, function( err, activity ){
    if ( err ){
@@ -45,8 +55,11 @@ dwInstance.getActivity( activityId, function( err, activity ){
 ...
 ```  
 
-**getActivityByName API**  
-Query an activity by its name. Note: return value can be null
+####getActivityByName API####
+Query an activity by its name.
+
+_Note: return value can be null._
+
 ```javascript
 dwInstance.getActivityByName( activityName, function( err, activity ){
    if ( err ){
@@ -57,8 +70,9 @@ dwInstance.getActivityByName( activityName, function( err, activity ){
 ...
 ```  
 
-**deleteActivity API**  
-Delete an activity by its id
+####deleteActivity API####
+Delete an activity by its ID:
+
 ```javascript
 dwInstance.deleteActivity( activityId, function( err ){
    if ( err ){
@@ -69,9 +83,11 @@ dwInstance.deleteActivity( activityId, function( err ){
 ...
 ```  
 
-**createActivity API**  
-Create a new activity by specifying the source and target connection.  
-Note: this library uses a factory to facilitate the creation of connections. At this time, only Cloudant and DashDB are supported
+####createActivity API####
+Create a new activity by specifying the source and target connection.
+
+_Note: this library uses a factory to create connections. At this time, only Cloudant and DashDB are supported._
+
 ```javascript
   var srcConnection = dwInstance.newConnection("cloudant");  //Create a source connection for cloudant
   srcConnection.setDbName( "sf_campaign__c" );   //Set the cloudant db name for the source connection
@@ -94,8 +110,9 @@ Note: this library uses a factory to facilitate the creation of connections. At 
 ...
 ```  
 
-**runActivity API**  
-Run an activity by its id.
+####runActivity API####
+Run an activity by its ID:
+
 ```javascript
 dwInstance.runActivity( activityId, function( err, activityRun ){
    if ( err ){
@@ -106,8 +123,9 @@ dwInstance.runActivity( activityId, function( err, activityRun ){
 ...
 ```  
 
-**monitorActivityRun API**  
-Monitor an activity run by its id.
+####monitorActivityRun API####
+Monitor an activity run by its ID:
+
 ```javascript
   dwInstance.runActivity( activityId, function( err, activityRun ){
    if ( err ){
@@ -132,8 +150,9 @@ Monitor an activity run by its id.
 ...
 ```  
 
-**listActivityRuns API**  
-List all activity runs for a specified activity
+####listActivityRuns API####
+List all activity runs for a specified activity:
+
 ```javascript
 dwInstance.listActivityRuns( activityId, function( err, activityRuns ){
    if ( err ){
@@ -144,8 +163,9 @@ dwInstance.listActivityRuns( activityId, function( err, activityRuns ){
 ...
 ```  
 
-**deleteActivityRun API**  
-Delete an activity run by its id
+####deleteActivityRun API####
+Delete an activity run by its ID:
+
 ```javascript
 dwInstance.deleteActivityRun( activityId, activityRunId, function( err ){
    if ( err ){
@@ -154,4 +174,4 @@ dwInstance.deleteActivityRun( activityId, activityRunId, function( err ){
    console.log( "Successfully deleted activity Run id %s", activityRunId );
 });
 ...
-```  
+```
