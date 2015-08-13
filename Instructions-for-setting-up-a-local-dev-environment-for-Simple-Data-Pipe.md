@@ -75,10 +75,11 @@ In your local environment:
 }
 ```  
 3. Create a file called pipes.json in the same directory with the following contents:  
+(note: do not copy the comments as they would make the JSON invalid)
 ``` javascript
 {
 	"USE_PROXY": "https://mypipes.mybluemix.net",   //Route for your app on Bluemix
-	"DEV_PORT" : 8082,    //Local port for your app running locally
+	"DEV_PORT" : 8082    //Local port for your app running locally
 }
 ```  
 4. Export the following variable: NODE_CONFIG=<path to your private directory> e.g. NODE_CONFIG=/Users/dtaieb/pipeConfig  
