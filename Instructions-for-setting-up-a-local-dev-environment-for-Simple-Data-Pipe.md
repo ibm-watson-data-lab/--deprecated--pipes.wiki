@@ -79,10 +79,11 @@ In your local environment:
 {
 	"USE_PROXY": "https://mypipes.mybluemix.net",   //Route for your app on Bluemix
 	"DEV_PORT" : 8082,    //Local port for your app running locally
-        "HOME": "/Users/dtaieb", //Or any other home directory as appropriate
 }
 ```  
 4. Export the following variable: NODE_CONFIG=<path to your private directory> e.g. NODE_CONFIG=/Users/dtaieb/pipeConfig  
+5. Export the following variable: HOME=<path to your home directory> e.g. 
+HOME=/Users/dtaieb  
 
 That's it, you can now run the app locally using the following command (from the root folder of the local pipes projects)  
 `
