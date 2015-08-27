@@ -5,7 +5,7 @@ Before you can use pipes vNext to copy billing information into your data wareho
 1.	Direct your browser to https://dashboard.stripe.com/login.
 2.	Login using your stripe.com credentials.
 3.	Open your account settings (**Your account** > **Account Settings**).
-     ![open stripe.com account settings](wiki/images/stripe_navigate_to_account_settings.png)
+     ![open stripe.com account settings](images/stripe_navigate_to_account_settings.png)
 4.	Retrieve the API keys for your account.
 	* Open the **API Keys** tab.
 	 ![Open the **API Keys** tab](wiki/images/stripe_account_settings_api_keys_tab.png)
