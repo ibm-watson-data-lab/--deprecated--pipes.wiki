@@ -8,20 +8,20 @@ Before you can use pipes vNext to copy billing information into your data wareho
      ![open stripe.com account settings](images/stripe_navigate_to_account_settings.png)
 4.	Retrieve the API keys for your account.
 	* Open the **API Keys** tab.
-	 ![Open the **API Keys** tab](wiki/images/stripe_account_settings_api_keys_tab.png)
+	 ![Open the **API Keys** tab](images/stripe_account_settings_api_keys_tab.png)
  	* Copy the values shown for **Test Secret Key** and **Live Secret Key** into a text file.
- 	 ![Copy API keys](wiki/images/stripe_account_keys.png)
+ 	 ![Copy API keys](images/stripe_account_keys.png)
 5.	Configure the stripe platform settings for pipes vNext.
 	* Open the **Connect** tab.
 	* Select the **Platform Settings** tab.
 	* Click **Register your platform**.
-	 ![Register your platform](wiki/images/stripe_account_register_platform.png)
+	 ![Register your platform](images/stripe_account_register_platform.png)
 	* In the _standalone accounts_ section enter the following information
 		1.	_Name_ (of the application, which can be any unique identifier, such as Simple Data Pipes)
 		2.	_Website URL_ (optional)
 		3.	_Redirect URIs_ for Development and Production environments. The URIs are the same for both: `https://your_pipes_host_name.mybluemix.net/authCallback`, where _your_pipes_host_name_ refers to your running instance of pipes vNext.
 	* Copy the _client_id_ values displayed for production and development into a text file. You will need to provide this information later when you configure your stripe data pipes. 
-	 ![Register your platform](wiki/images/stripe_account_register_platform2.png)
+	 ![Register your platform](images/stripe_account_register_platform2.png)
 	* Click **Done**.
 
 # Copying data from stripe.com to dashDB 
@@ -39,7 +39,7 @@ Before you can use pipes vNext to copy billing information into your data wareho
 	You will be redirected to stripe.com.
 6.	If prompted, enter your stripe user credentials.
 7.	If the following dialog is displayed, click **Skip this account form** to grant pipes vNext read-only access to your billing data.
- 	 ![Grant the pipes application read-only access to your billing information](wiki/images/stripe_registration_redirect.png)
+ 	 ![Grant the pipes application read-only access to your billing information](images/stripe_registration_redirect.png)
 8.	You will be redirected to the pipes vNext application. Click **Save** and **continue**.
 	Note: After you complete this step, your instance of Pipes vNext has read-only access to all data your in your stripe account. This is reflected your account settings:
 	* Open a web browser to https://dashboard.stripe.com/login.
@@ -47,9 +47,9 @@ Before you can use pipes vNext to copy billing information into your data wareho
 	* Open your account settings (**Your account** > **Account Settings**).
 	* Select the **Connect** tab.
 	* Select the **Connected Applications** tab.
-		![Pipes application is connected to your stripe account](wiki/images/stripe_connected_applications.png)
+		![Pipes application is connected to your stripe account](images/stripe_connected_applications.png)
 	You can revoke access at any time.
-		![Revoke access for the pipes application](wiki/images/stripe_connected_applications_revoke_access.png)
+		![Revoke access for the pipes application](images/stripe_connected_applications_revoke_access.png)
 9.	Pick a specific stripe object type (_customer_ etc) or all object types (**All Tables**) in the _Pick Tables_ tab.
 10.	Click **save** and **continue**.
 11.	**Enter a time** when to run the pipe or click **Skip**.If you decided to skip, click **Run now** on the next tab, called _Activity_.
