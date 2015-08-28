@@ -7,7 +7,7 @@ To access your stripe data in dashDB you can use the DashDB web console in Bluem
 	![Locate the dashDB service instance for the pipes application](images/bluemix_service_list.png)
 3. Double click on the dashDB service icon.
 4. Click **Launch**. The _dashDB: Home_ screen is displayed in a new browser window.
-	![Open the dashDB home screen](images/placeholder.png)
+	![Open the dashDB home screen](images/bluemix_dashdb_launch.png)
 5. Select the **Tables** tab from the menu on the left hand side.
 	![Locate the dashDB service instance for the pipes application](images/bluemix_dashdb_navigation.png)
 5. Select the **YOURSCHEMA** schema and open the **Table Name** dropdown. Your stripe data is stored in tables named `st_<stripe_object_type>`. Refer to the reference below for detailed information.	
@@ -16,7 +16,7 @@ To access your stripe data in dashDB you can use the DashDB web console in Bluem
 ## Accessing your stripe data using a third-party tool
 1. Direct your web browser to https://console.ng.bluemix.net/ and log in using your IBM ID.
 2. Open the _DASHBOARD_ and locate the pipes application.
-	![Locate the pipes application on the Bluemix dashboard](images/placeholder.png)
+	![Locate the pipes application on the Bluemix dashboard](images/bluemix_pipes_app.png)
 2. Open the _dashboard_ and locate the pipes application.
 3. Double click on the application icon.
 4. Locate the dashDB service entry icon and click on the **Show Credentials** link.
