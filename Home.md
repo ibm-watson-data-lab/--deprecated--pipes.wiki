@@ -8,6 +8,7 @@
 ###Introduction to simple data pipes for stripe.com
  * [How to setup data pipes for stripe.com](https://github.com/ibm-cds-labs/pipes/wiki/How-to-setup-data-pipes-for-stripe-dot-com)
  * [How to access your stripe.com data on dashDB](https://github.com/ibm-cds-labs/pipes/wiki/How-to-access-your-stripe-data-on-dashDB)
+ * [FAQ](https://github.com/ibm-cds-labs/pipes/wiki/stripe.com-connector-FAQ)
 
 ###How to develop your own connector for simple data pipes
  * ...
