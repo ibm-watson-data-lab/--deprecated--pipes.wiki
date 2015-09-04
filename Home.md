@@ -1,5 +1,5 @@
 ###Introduction to simple data pipes
-
+ * [How to monitor the progress of DataWorks activities](https://github.com/ibm-cds-labs/pipes/wiki/How-to-monitor-dataWorks-activities-that-were-started-by-Simple-Data-Pipe)
  * [How to troubleshoot pipe run issues](https://github.com/ibm-cds-labs/pipes/wiki/How-to-analyze-your-pipe-runs-with-Bunyan)
 
 ###Introduction to simple data pipes for salesforce.com
