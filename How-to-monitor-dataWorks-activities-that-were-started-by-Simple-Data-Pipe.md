@@ -11,4 +11,10 @@ Simple Data Pipe creates and runs one DataWorks activity for each selected sourc
  ![Monitor the status of Dataworks activities](images/monitoring_activity_status_in_dataworks.png)
 7. Open the **Finished** tab to review processing times for each completed activity.
 
+Each Data Pipe activity is named after the table that DataWorks is populating in DashDB. The following prefixes are used to identify the source environment:
+ * sf_&lt;table_name&gt; for salesforce.com 
+ * st_&lt;stripe_object_type&gt; for stripe.com.
+
+Refer to [this document](https://github.com/ibm-cds-labs/pipes/wiki/How-to-access-your-stripe-data-on-dashDB) for stripe.com specific mapping information.
+
 
