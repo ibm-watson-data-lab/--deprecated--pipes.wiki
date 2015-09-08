@@ -106,7 +106,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | adress_zip_check | VARCHAR | refer to stripe doc |
  | brand | VARCHAR | card brand |
  | country | VARCHAR | card's billing country code |
- | **customer** | VARCHAR | unique customer ID (assigned by stripe); same as id column in table st_customer |
+ | **customer** | VARCHAR | unique customer ID (assigned by stripe); same as _id_ column in table _st_customer_ |
  | cvc_check | VARCHAR | refer to stripe doc |
  | dynamic_last4 | VARCHAR | see stripe doc |
  | exp_month | BIGINT | card's expiration month  |
@@ -151,7 +151,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | plan_amount | BIGINT | subscription plan amount |
  | plan_created | BIGINT | date when the subscription plan was created |
  | plan_currency | VARCHAR | subscription plan currency |
- | **plan_id** | VARCHAR | unique plan ID (assigned by stripe); same as id column in table st_plan |
+ | **plan_id** | VARCHAR | unique plan ID (assigned by stripe); same as _id_ column in table _st_plan_ |
  | plan_interval | VARCHAR | subscription plan billing interval |
  | plan_interval_count | BIGINT | subscription plan interval count |
  | plan_livemode | INTEGER | 0 = this plan is test data |
