@@ -55,7 +55,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | discount_coupon_created | BIGINT| date when the coupon was created | 
  | discount_coupon_duration | VARCHAR | 'forever', 'once', or 'repeating' | 
  | **discount_coupon_id** | VARCHAR | ID of the applied coupon (see https://stripe.com/docs/api#discount_object) | 
- | discount_coupon_livemode | INTEGER | 0 = this is test data |
+ | discount_coupon_livemode | INTEGER | 0 = this is a test data discount |
  | discount_coupon_max_redemptions | BIGINT | maximum times the discount can be applied|  
  | discount_coupon_percent_off | BIGINT | customer discount (in %) |  
  | discount_coupon_redeem_by | BIGINT | discount expiration date |
@@ -65,7 +65,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | discount_start | BIGINT | date that the discount was applied |
  | email | VARCHAR | customer's email address |
  | **id** | VARCHAR | unique customer ID (assigned by stripe) |
- | live_mode | INTEGER | 0 = this is test data | 
+ | live_mode | INTEGER | 0 = this is a test data customer | 
  | metadata | TBD | optional information about the customer |
  | sources_has_more | INTEGER | 0 = all of this customer's payment sources have been loaded into the DASH___.st_sources_data table |
  | sources_total_count | BIGINT | total number of payment sources this customer has provided | 
@@ -106,7 +106,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | adress_zip_check | VARCHAR | refer to stripe doc |
  | brand | VARCHAR | card brand |
  | country | VARCHAR | card's billing country code |
- | **customer** | VARCHAR | unique customer ID (assigned by stripe); same as id key column in st_customer |
+ | **customer** | VARCHAR | unique customer ID (assigned by stripe); same as id column in table st_customer |
  | cvc_check | VARCHAR | refer to stripe doc |
  | dynamic_last4 | VARCHAR | see stripe doc |
  | exp_month | BIGINT | card's expiration month  |
@@ -138,44 +138,43 @@ The pipes application utilizes the Stripe API to fetch billing information from 
 
  | Column name | Data type | Description |
  | --- | --- | ---|
- | **id** | VARCHAR | unique subscription ID (assigned by stripe) |
+ | application_fee_percent | ?TODO? | see https://stripe.com/docs/api#subscription_object | 
+ | canceled_at | ?TODO? | date when the subscription has been canceled |
  | cancel_at_period_end | INTEGER | see https://stripe.com/docs/api#subscription_object |
  | current_period_end | BIGINT | see https://stripe.com/docs/api#subscription_object |
  | current_period_start | BIGINT | see https://stripe.com/docs/api#subscription_object |
- | customer | VARCHAR | customer's ID (references DASH___.st_customer.id) |
+ | **customer** | VARCHAR | unique customer ID (assigned by stripe); same as id column in table st_customer |
+ | disount | ?TODO? | discount applied to this subscription |
+ | ended_at | ?TODO? | the end of the subscription (if it has ended) |
+ | **id** | VARCHAR | unique subscription ID (assigned by stripe) |
+ | metadata | ?TODO? | optional information about this subscription |
+ | plan_amount | BIGINT | subscription plan amount |
  | plan_created | BIGINT | date when the subscription plan was created |
  | plan_currency | VARCHAR | subscription plan currency |
- | plan_id | VARCHAR | unique subscription plan ID in DASH___.st_plan.id |
+ | **plan_id** | VARCHAR | unique plan ID (assigned by stripe); same as id column in table st_plan |
  | plan_interval | VARCHAR | subscription plan billing interval |
  | plan_interval_count | BIGINT | subscription plan interval count |
- | plan_amount | BIGINT | subscription plan amount |
+ | plan_livemode | INTEGER | 0 = this plan is test data |
  | plan_name | VARCHAR | subscription plan name |
  | plan_statement_descriptor | VARCHAR | subscription plan descriptor |
  | plan_trial_period_days | BIGINT | number of trial period days |
  | plan_metadata | ?TODO? | optional information about the subscription plan |
- | trial_start | BIGINT | trial begin date |
- | trial_end | BIGINT | trial end date |
  | quantity | BIGINT | number of subscriptions |
  | start | BIGINT | subscription start date |
  | status | VARCHAR | see https://stripe.com/docs/api#subscription_object |
- | ended_at | ?TODO? | the end of the subscription (if it has ended) |
- | disount | ?TODO? | discount applied to this subscription |
  | tax_percent | ?TODO? | tax rate for this subscription (in percent) |
- | application_fee_percent | ?TODO? | see https://stripe.com/docs/api#subscription_object | 
- | canceled_at | ?TODO? | date when the subscription has been canceled |
- | metadata | ?TODO? | optional information about this subscription |
+ | trial_end | BIGINT | trial end date |
+ | trial_start | BIGINT | trial begin date |
 
-* Metada columns
+* Metadata columns
 
  | Column name | Data type | Description | 
  | --- | --- | --- | 
- | _id | VARCHAR | foreign key _id in DASH___.st_customer| 
+ | _id | VARCHAR | ignore/internal data pipe use only | 
  | array_index | INTEGER | ignore/internal data pipe use only | 
  | object | varchar | value is always "subscription" |
- | plan_livemode | INTEGER | 0 = this plan is test data |
  | plan_object | VARCHAR | value is always "plan" |
  
-
 ### Subscription plan
  * Description: Identifies available subscription plans
  * Table name: DASH___.st_plan
