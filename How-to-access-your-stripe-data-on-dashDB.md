@@ -46,15 +46,30 @@ The pipes application utilizes the Stripe API to fetch billing information from 
 
  | Column name | Data type | Description |
  | --- | --- | ---|
- | id | VARCHAR | unique customer ID (assigned by stripe) |
- | email | VARCHAR | customer's email address |
- | created | BIGINT | date when the customer account was created  |
- | description | VARCHAR | customer description |
  | account_balance | BIGINT | customer's current outstanding balance |
- | default_source | VARCHAR | ID of default payment source |
- | delinquent | INTEGER | ? = the latest charge for the customer's invoice has failed |
+ | created | BIGINT | date when the customer account was created  |
+ | currency | VARCHAR | the currency in which the customer can be billed in  |
+ | default_source | VARCHAR | ID of default payment source (see https://stripe.com/docs/api#card_object) |
+ | delinquent | INTEGER | 0 = the latest charge for the customer's invoice did not fail |
+ | description | VARCHAR | customer description |
+ | discount_coupon_created | BIGINT| date when the coupon was created | 
+ | discount_coupon_duration | VARCHAR | 'forever', 'once', or 'repeating' | 
+ | discount_coupon_id | VARCHAR | ID of the applied coupon (see https://stripe.com/docs/api#discount_object) | 
+ | discount_coupon_livemode | INTEGER | 0 = this is test data |
+ | discount_coupon_max_redemptions | BIGINT | maximum times the discount can be applied|  
+ | discount_coupon_percent_off | BIGINT | customer discount (in %) |  
+ | discount_coupon_redeem_by | BIGINT | discount expiration date |
+ | discount_coupon_times_redeemed | BIGINT | number of times the discount has been applied |
+ | discount_coupon_valid | INTEGER | 1 = the discount is still valid |
+ | discount_customer | BIGINT | same as id |
+ | discount_start | BIGINT | date that the discount was applied |
+ | email | VARCHAR | customer's email address |
+ | id | VARCHAR | unique customer ID (assigned by stripe) |
+ | live_mode | INTEGER | 0 = this is test data | 
  | metadata | TBD | optional information about the customer |
-
+ | sources_has_more | INTEGER | 0 = all of this customer's payment sources have been loaded into the DASH___.st_sources_data table |
+ | sources_total_count | BIGINT | total number of payment sources this customer has provided | 
+ | subscriptions_has_more | INTEGER | 0 = all of the customer's subscriptions have been loaded into the DASH___.st_customer_subscriptions_data table |
 
 * Metada columns
 
@@ -62,15 +77,13 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | --- | --- | --- | 
  | _id | VARCHAR | ignore/internal data pipe use only | 
  | _rev | VARCHAR | ignore/internal data pipe use only | 
- | live_mode | INTEGER | 0 = this is test data |  
+ | discount_coupon_object | VARCHAR | value is always "coupon"|  
+ | discount_object | VARCHAR | value is always "discount" |
  | object | VARCHAR | value is always "customer" | 
- | sources_has_more | INTEGER | 0 if not all of the customer's payment sources have been loaded into the DASH___.st_sources_data table |
  | sources_object | VARCHAR | value is always "list" | 
- | sources_total_count | BIGINT | total number of payment sources this customer has provided | 
  | sources_url | VARCHAR | stripe API URL that can be used to fetch the customer's payment source  | 
- | subscriptions_has_more | INTEGER | 0 if not all of the customer's subscriptions have been loaded into the DASH___.st_customer_subscriptions_data table |
  | subscriptions_object | VARCHAR | value is always "list" | 
- | subscriptions_total_count | BIGINT | total number of payment sources this customer has provided |
+ | subscriptions_total_count | BIGINT | total number of active subscriptions for this customer |
  | subscriptions_url | VARCHAR | stripe API URL that can be used to fetch the customer's payment source  |
 
 
