@@ -221,6 +221,39 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | --- | --- | --- | 
  | TODO | VARCHAR | TODO |
 
+### Invoice Item
+ * Description: See stripe documentation
+ * Table name: DASH___.st_invoiceitem
+ * Referenced tables:
+    * DASH___.st_customer
+    * DASH___.st_invoice
+    * DASH___.st_invoiceitem_overflow
+ * Stripe object type definition: 
+    * https://stripe.com/docs/api#invoiceitem_object
+ * Stripe data columns
+
+ | Column name | Data type | Description |
+ | --- | --- | --- |
+ | amount | BIGINT | amount  |
+ | currency | VARCHAR | currency of amount | 
+ | **customer** | VARCHAR | unique customer ID (assigned by stripe); same as _id_ column in table _st_customer_ |
+ | date | BIGINT | invoice item date |
+ | description | VARCHAR | invoice item description |
+ | discountable | INTEGER | 1 = yes |
+ | **id** | VARCHAR |  unique invoice item ID (assigned by stripe), same as _id_column in table _st_invoice_ | 
+ | livemode | INTEGER | 0 = this is a test data invoice item |
+ | period start | BIGINT | ? |
+ | period end | BIGINT | ? |
+ | proration | INTEGER | ? | 
+	
+* Stripe metadata columns
+
+ | Column name | Data type | Description | 
+ | --- | --- | --- | 
+ | _id | VARCHAR | ignore/internal data pipe use only | 
+ | _rev | VARCHAR | ignore/internal data pipe use only | 
+ | object | VARCHAR | value is always "invoiceitem" |
+
 ### Account
  * Descriptions: Contains information about your stripe.com account
  * Table name: DASH___.st_account
