@@ -72,7 +72,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | subscriptions_has_more | INTEGER | 0 = all of the customer's subscriptions have been loaded into the DASH___.st_customer_subscriptions_data table |
  | subscriptions_total_count | BIGINT | total number of active subscriptions for this customer |
 
-* Metada columns
+* Stripe metadata columns
 
  | Column name | Data type | Description | 
  | --- | --- | --- | 
@@ -120,7 +120,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | recipient | VARCHAR | refer to stripe doc |
  | tokenization_method | VARCHAR | refer to stripe doc |
 
-* Metadata columns
+* Stripe metadata columns
 
  | Column name | Data type | Description | 
  | --- | --- | --- | 
@@ -166,7 +166,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | trial_end | BIGINT | trial end date |
  | trial_start | BIGINT | trial begin date |
 
-* Metadata columns
+* Stripe metadata columns
 
  | Column name | Data type | Description | 
  | --- | --- | --- | 
@@ -195,7 +195,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | metadata | ?TODO? | optional information about the subscription plan |
  | trial_period_days | BIGINT | number of trial period days |
 
- * Metadata columns
+* Stripe metadata columns
 
  | Column name | Data type | Description | 
  | --- | --- | --- | 
@@ -217,7 +217,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | --- | --- | --- |
  | TODO | VARCHAR | TODO |
 	
- * Metadata columns
+* Stripe metadata columns
 
  | Column name | Data type | Description | 
  | --- | --- | --- | 
@@ -234,7 +234,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | --- | --- | --- |
  | TODO | VARCHAR | TODO |
 	
- * Metadata columns
+* Stripe metadata columns
 
  | Column name | Data type | Description | 
  | --- | --- | --- | 
@@ -262,7 +262,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | valid | INTEGER | indicates whether the coupon can still be applied |
  | redeem_by | BIGINT | expiration date |  
 	
- * Metadata columns
+* Stripe metadata columns
 
  | Column name | Data type | Description | 
  | --- | --- | --- | 
@@ -298,7 +298,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
 | start | BIGINT |  date when the coupon was applied | 
 | end | BIGINT |  see https://stripe.com/docs/api#discount_object | 
 	
- * Metadata columns
+* Stripe metadata columns
 
  | Column name | Data type | Description | 
  | --- | --- | --- | 
@@ -317,7 +317,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
 | --- | --- | ---|
 | TODO | VARCHAR | https://stripe.com/docs/api#event_object |
 	
- * Metadata columns
+* Stripe metadata columns
 
  | Column name | Data type | Description | 
  | --- | --- | --- | 
