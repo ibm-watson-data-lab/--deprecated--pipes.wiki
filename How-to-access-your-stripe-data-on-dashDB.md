@@ -192,6 +192,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | currency | VARCHAR | subscription plan currency |
  | interval | VARCHAR | subscription plan billing interval |
  | interval_count | BIGINT | subscription plan interval count |
+ | livemode | INTEGER | 0 = this is test data |
  | metadata | ?TODO? | optional information about the subscription plan |
  | trial_period_days | BIGINT | number of trial period days |
 
@@ -202,9 +203,6 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | _id | VARCHAR | ignore/internal data pipe use only | 
  | _rev | VARCHAR | ignore/internal data pipe use only | 
  | object | varchar | value is always "plan" |
- | livemode | INTEGER | 0 = this is test data |
-
-
 
 ### Invoice
  * Description: TODO
