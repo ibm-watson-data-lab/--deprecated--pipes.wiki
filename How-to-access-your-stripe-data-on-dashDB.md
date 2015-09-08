@@ -70,6 +70,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | sources_has_more | INTEGER | 0 = all of this customer's payment sources have been loaded into the DASH___.st_sources_data table |
  | sources_total_count | BIGINT | total number of payment sources this customer has provided | 
  | subscriptions_has_more | INTEGER | 0 = all of the customer's subscriptions have been loaded into the DASH___.st_customer_subscriptions_data table |
+ | subscriptions_total_count | BIGINT | total number of active subscriptions for this customer |
 
 * Metada columns
 
@@ -83,7 +84,6 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | sources_object | VARCHAR | value is always "list" | 
  | sources_url | VARCHAR | stripe API URL that can be used to fetch the customer's payment source  | 
  | subscriptions_object | VARCHAR | value is always "list" | 
- | subscriptions_total_count | BIGINT | total number of active subscriptions for this customer |
  | subscriptions_url | VARCHAR | stripe API URL that can be used to fetch the customer's payment source  |
 
 
