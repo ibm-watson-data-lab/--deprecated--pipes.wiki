@@ -143,8 +143,8 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | cancel_at_period_end | INTEGER | see https://stripe.com/docs/api#subscription_object |
  | current_period_end | BIGINT | see https://stripe.com/docs/api#subscription_object |
  | current_period_start | BIGINT | see https://stripe.com/docs/api#subscription_object |
- | **customer** | VARCHAR | unique customer ID (assigned by stripe); same as id column in table st_customer |
- | disount | ?TODO? | discount applied to this subscription |
+ | **customer** | VARCHAR | unique customer ID (assigned by stripe); same as _id_ column in table _st_customer_ |
+ | discount | ?TODO? | discount applied to this subscription |
  | ended_at | ?TODO? | the end of the subscription (if it has ended) |
  | **id** | VARCHAR | unique subscription ID (assigned by stripe) |
  | metadata | ?TODO? | optional information about this subscription |
