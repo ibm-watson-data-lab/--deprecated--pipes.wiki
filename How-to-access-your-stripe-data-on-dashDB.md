@@ -54,7 +54,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | description | VARCHAR | customer description |
  | discount_coupon_created | BIGINT| date when the coupon was created | 
  | discount_coupon_duration | VARCHAR | 'forever', 'once', or 'repeating' | 
- | discount_coupon_id | VARCHAR | ID of the applied coupon (see https://stripe.com/docs/api#discount_object) | 
+ | **discount_coupon_id** | VARCHAR | ID of the applied coupon (see https://stripe.com/docs/api#discount_object) | 
  | discount_coupon_livemode | INTEGER | 0 = this is test data |
  | discount_coupon_max_redemptions | BIGINT | maximum times the discount can be applied|  
  | discount_coupon_percent_off | BIGINT | customer discount (in %) |  
@@ -138,7 +138,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
 
  | Column name | Data type | Description |
  | --- | --- | ---|
- | id | VARCHAR | unique subscription ID |
+ | **id** | VARCHAR | unique subscription ID (assigned by stripe) |
  | cancel_at_period_end | INTEGER | see https://stripe.com/docs/api#subscription_object |
  | current_period_end | BIGINT | see https://stripe.com/docs/api#subscription_object |
  | current_period_start | BIGINT | see https://stripe.com/docs/api#subscription_object |
