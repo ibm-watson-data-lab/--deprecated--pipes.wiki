@@ -96,12 +96,6 @@ The pipes application utilizes the Stripe API to fetch billing information from 
 
  | Column name | Data type | Description |
  | --- | --- | ---|
- | id | VARCHAR | unique card ID (assigned by stripe) |
- | brand | VARCHAR | card brand |
- | exp_month | BIGINT | card's expiration month  |
- | exp_year | BIGINT | card's expiration year |
- | funding | VARCHAR | card funding type |
- | last4 | VARCHAR | last 4 digits of card number |
  | adress_city | VARCHAR | card's billing city |
  | adress_country | VARCHAR | card's billing country |
  | adress_line1 | VARCHAR | card's 1st address line |
@@ -110,24 +104,29 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | adress_state | VARCHAR | card's billing state |
  | adress_zip | VARCHAR | card's billing ZIP code |
  | adress_zip_check | VARCHAR | refer to stripe doc |
+ | brand | VARCHAR | card brand |
  | country | VARCHAR | card's billing country code |
+ | customer | VARCHAR | unique customer ID (assigned by stripe); same as id key column in st_customer |
  | cvc_check | VARCHAR | refer to stripe doc |
  | dynamic_last4 | VARCHAR | see stripe doc |
- | name | VARCHAR | cardholder name |
- | tokenization_method | VARCHAR | refer to stripe doc |
+ | exp_month | BIGINT | card's expiration month  |
+ | exp_year | BIGINT | card's expiration year |
  | fingerprint | VARCHAR | refer to stripe doc |
- | recipient | VARCHAR | refer to stripe doc |
- | customer | VARCHAR | refer to stripe doc |
+ | funding | VARCHAR | card funding type |
+ | id | VARCHAR | unique card ID (assigned by stripe) |
+ | last4 | VARCHAR | last 4 digits of card number |
  | metadata | TBD | optional information about the card |
-
+ | name | VARCHAR | cardholder name |
+ | recipient | VARCHAR | refer to stripe doc |
+ | tokenization_method | VARCHAR | refer to stripe doc |
 
 * Metada columns
 
  | Column name | Data type | Description | 
  | --- | --- | --- | 
- | _id | VARCHAR | foreign key _id in DASH___.st_customer| 
+ | _id | VARCHAR | ignore/internal data pipe use only | 
  | array_index | INTEGER | ignore/internal data pipe use only | 
- 
+ | object | VARCHAR | value is always "card" |  
 
 ### Subscriptions
  * Description: Identifies to which plans a customer has subscribed to
