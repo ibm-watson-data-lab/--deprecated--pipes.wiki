@@ -31,7 +31,7 @@ To access your stripe data in dashDB you can use the DashDB web console in Bluem
 
 ## Stripe data reference
 
-The pipes application utilizes the Stripe API to fetch billing information from your account. This information is represented by objects, which are documented at https://stripe.com/docs/api. Each Stripe object maps to one or more tables in your dashDB on Bluemix. Note that table names and column names are defined using lower case characters.
+The pipes application utilizes the Stripe API to fetch billing information from your account. This information is represented by objects, which are documented at https://stripe.com/docs/api. Each Stripe object maps to one or more tables in your dashDB on Bluemix. Note that table names and column names are defined using lower case characters. Unique stripe identifiers are highlighted in **bold font**.
 
 ### Customer 
  * Description: Identifies a customer
@@ -64,7 +64,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | discount_customer | BIGINT | same as id |
  | discount_start | BIGINT | date that the discount was applied |
  | email | VARCHAR | customer's email address |
- | id | VARCHAR | unique customer ID (assigned by stripe) |
+ | **id** | VARCHAR | unique customer ID (assigned by stripe) |
  | live_mode | INTEGER | 0 = this is test data | 
  | metadata | TBD | optional information about the customer |
  | sources_has_more | INTEGER | 0 = all of this customer's payment sources have been loaded into the DASH___.st_sources_data table |
@@ -106,21 +106,21 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | adress_zip_check | VARCHAR | refer to stripe doc |
  | brand | VARCHAR | card brand |
  | country | VARCHAR | card's billing country code |
- | customer | VARCHAR | unique customer ID (assigned by stripe); same as id key column in st_customer |
+ | **customer** | VARCHAR | unique customer ID (assigned by stripe); same as id key column in st_customer |
  | cvc_check | VARCHAR | refer to stripe doc |
  | dynamic_last4 | VARCHAR | see stripe doc |
  | exp_month | BIGINT | card's expiration month  |
  | exp_year | BIGINT | card's expiration year |
  | fingerprint | VARCHAR | refer to stripe doc |
  | funding | VARCHAR | card funding type |
- | id | VARCHAR | unique card ID (assigned by stripe) |
+ | **id** | VARCHAR | unique card ID (assigned by stripe) |
  | last4 | VARCHAR | last 4 digits of card number |
  | metadata | TBD | optional information about the card |
  | name | VARCHAR | cardholder name |
  | recipient | VARCHAR | refer to stripe doc |
  | tokenization_method | VARCHAR | refer to stripe doc |
 
-* Metada columns
+* Metadata columns
 
  | Column name | Data type | Description | 
  | --- | --- | --- | 
