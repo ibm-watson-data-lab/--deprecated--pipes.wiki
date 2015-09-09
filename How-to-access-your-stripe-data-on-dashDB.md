@@ -66,7 +66,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | email | VARCHAR | customer's email address |
  | **id** | VARCHAR | unique customer ID (assigned by stripe) |
  | live_mode | INTEGER | 0 = this is a test data customer | 
- | metadata | TBD | optional information about the customer |
+ | metadata* | varies | optional information about this customer; the number of _metadata_ columns depends on the number of metadata properties that have been defined for the customer |
  | sources_has_more | INTEGER | 0 = all of this customer's payment sources have been loaded into the DASH___.st_sources_data table |
  | sources_total_count | BIGINT | total number of payment sources this customer has provided | 
  | subscriptions_has_more | INTEGER | 0 = all of the customer's subscriptions have been loaded into the DASH___.st_customer_subscriptions_data table |
@@ -115,7 +115,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | funding | VARCHAR | card funding type |
  | **id** | VARCHAR | unique card ID (assigned by stripe) |
  | last4 | VARCHAR | last 4 digits of card number |
- | metadata | TBD | optional information about the card |
+ | metadata* | varies | optional information about this card; the number of _metadata_ columns depends on the number of metadata properties that have been defined for the card |
  | name | VARCHAR | cardholder name |
  | recipient | VARCHAR | refer to stripe doc |
  | tokenization_method | VARCHAR | refer to stripe doc |
@@ -147,7 +147,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | discount | ?TODO? | discount applied to this subscription |
  | ended_at | ?TODO? | the end of the subscription (if it has ended) |
  | **id** | VARCHAR | unique subscription ID (assigned by stripe) |
- | metadata | ?TODO? | optional information about this subscription |
+ | metadata* | varies | optional information about this subscription; the number of _metadata_ columns depends on the number of metadata properties that have been defined for the subscription |
  | plan_amount | BIGINT | subscription plan amount |
  | plan_created | BIGINT | date when the subscription plan was created |
  | plan_currency | VARCHAR | subscription plan currency |
@@ -158,7 +158,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | plan_name | VARCHAR | subscription plan name |
  | plan_statement_descriptor | VARCHAR | subscription plan descriptor |
  | plan_trial_period_days | BIGINT | number of trial period days |
- | plan_metadata | ?TODO? | optional information about the subscription plan |
+ | plan_metadata* | varies | optional information about this subscription plan; the number of _plan_metadata_ columns depends on the number of metadata properties that have been defined for the subscription plan |
  | quantity | BIGINT | number of subscriptions |
  | start | BIGINT | subscription start date |
  | status | VARCHAR | see https://stripe.com/docs/api#subscription_object |
@@ -191,7 +191,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | interval | VARCHAR | subscription plan billing interval |
  | interval_count | BIGINT | subscription plan interval count |
  | livemode | INTEGER | 0 = this is test data |
- | metadata | ?TODO? | optional information about the subscription plan |
+ | metadata* | varies | optional information about this subscription plan; the number of _metadata_ columns depends on the number of metadata properties that have been defined for the subscription plan |
  | name | VARCHAR | subscription plan name |
  | statement_descriptor | VARCHAR | subscription plan descriptor |
  | trial_period_days | BIGINT | number of trial period days |
@@ -288,7 +288,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | percent_off | BIGINT | discount to be applied in percent  | 
  | amount_off | BIGINT | discount to be applied in currency  | 
  | currency | VARCHAR | the currency of amount_off |  
- | ?metadata | ?TODO? | optional information about the coupon | 
+ | metadata* | varies | optional information about this coupon; the number of _metadata_ columns depends on the number of metadata properties that have been defined for the coupon |
  | times_redeemed | BIGINT | number of times the coupon has been used | 
  | valid | INTEGER | indicates whether the coupon can still be applied |
  | redeem_by | BIGINT | expiration date |  
@@ -321,7 +321,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
 | coupon_percent_off | BIGINT | discount to be applied in percent  | 
 | coupon_amount_off | BIGINT | discount to be applied in currency  | 
 | coupon_currency | VARCHAR | the currency of amount_off |  
-| coupon_metadata | ?TODO? | optional information about the coupon | 
+| coupon_metadata* | varies | optional information about this coupon; the number of _coupon_meta_ columns depends on the number of metadata properties that have been defined for the coupon |
 | coupon_times_redeemed | BIGINT | number of times the coupon has been used | 
 | coupon_valid | INTEGER | indicates whether the coupon can still be applied |
 | coupon_redeem_by | BIGINT | expiration date |  
