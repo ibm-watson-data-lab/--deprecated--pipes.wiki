@@ -321,7 +321,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
 | coupon_percent_off | BIGINT | discount to be applied in percent  | 
 | coupon_amount_off | BIGINT | discount to be applied in currency  | 
 | coupon_currency | VARCHAR | the currency of amount_off |  
-| coupon_metadata* | varies | optional information about this coupon; the number of _coupon_meta_ columns depends on the number of metadata properties that have been defined for the coupon |
+| coupon_metadata* | varies | optional information about this coupon; the number of _coupon_metadata_ columns depends on the number of metadata properties that have been defined for the coupon |
 | coupon_times_redeemed | BIGINT | number of times the coupon has been used | 
 | coupon_valid | INTEGER | indicates whether the coupon can still be applied |
 | coupon_redeem_by | BIGINT | expiration date |  
