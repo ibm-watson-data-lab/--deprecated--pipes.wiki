@@ -162,7 +162,7 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | quantity | BIGINT | number of subscriptions |
  | start | BIGINT | subscription start date |
  | status | VARCHAR | see https://stripe.com/docs/api#subscription_object |
- | tax_percent | ?TODO? | tax rate for this subscription (in percent) |
+ | tax_percent | BIGINT | tax rate for this subscription (in percent) |
  | trial_end | BIGINT | trial end date |
  | trial_start | BIGINT | trial begin date |
 
