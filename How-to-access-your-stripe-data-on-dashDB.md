@@ -184,16 +184,16 @@ The pipes application utilizes the Stripe API to fetch billing information from 
 
  | Column name | Data type | Description |
  | --- | --- | ---|
- | id | VARCHAR | unique subcription  |
- | name | VARCHAR | subscription plan name |
  | amount | BIGINT | subscription plan amount (in currency) |
- | statement_descriptor | VARCHAR | subscription plan descriptor |
  | created | BIGINT | date when the subscription plan was created |
  | currency | VARCHAR | subscription plan currency |
+ | **id** | VARCHAR | unique subscription plan ID (assigned by stripe) |
  | interval | VARCHAR | subscription plan billing interval |
  | interval_count | BIGINT | subscription plan interval count |
  | livemode | INTEGER | 0 = this is test data |
  | metadata | ?TODO? | optional information about the subscription plan |
+ | name | VARCHAR | subscription plan name |
+ | statement_descriptor | VARCHAR | subscription plan descriptor |
  | trial_period_days | BIGINT | number of trial period days |
 
 * Stripe metadata columns
