@@ -31,15 +31,21 @@ To access your stripe data in dashDB you can use the DashDB web console in Bluem
 
 ## Stripe data reference
 
-The pipes application utilizes the Stripe API to fetch billing information from your account. This information is represented by objects, which are documented at https://stripe.com/docs/api. Each Stripe object maps to one or more tables in your dashDB on Bluemix. Note that table names and column names are defined using lower case characters. Unique stripe identifiers are highlighted in **bold font**.
+The pipes application utilizes the Stripe API to fetch billing information from your account. This information is represented by objects, which are documented at https://stripe.com/docs/api. Each Stripe object maps to one or more tables in your dashDB on Bluemix. 
+
+> Notes:
+> * DashDB table names and column names are defined using lower case characters. 
+> * Unique stripe identifiers are highlighted in **bold font**.
+> * DashDB column data types are derived by sampling your stripe data. Therefore the actual data type in your tables might be slightly different.
+> * Columns are listed in this reference in alphabetical order. 
 
 ### Customer 
  * Description: Identifies a customer
  * Table name: DASH___.st_customer
  * Referenced tables:
+    * DASH___.st_customer_overflow (review for DataWorks error or warning messages)
     * DASH___.st_customer_sources_data
     * DASH___.st_customer_subscriptions_data
-    * DASH___.st_customer_overflow
  * Stripe object type definition: 
     * https://stripe.com/docs/api#customer_object
  * Stripe data columns
@@ -87,9 +93,15 @@ The pipes application utilizes the Stripe API to fetch billing information from 
  | subscriptions_url | VARCHAR | stripe API URL that can be used to fetch the customer's payment source  |
 
 
+***
+
+
 ### Customer payment sources
  * Description: contains the payment sources (credit cards, debit cards, ...) customers have provided
  * Table name: DASH___.st_customer_sources_data
+ * Referenced tables:
+    * DASH___.st_customer
+    * DASH___.st_customer_subscriptions_data
  * Stripe object type definition: 
    * https://stripe.com/docs/api#card_object
  * Stripe data columns
