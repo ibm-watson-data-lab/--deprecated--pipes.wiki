@@ -1,6 +1,7 @@
 ###Introduction to simple data pipes
  * [How to monitor the progress of DataWorks activities](https://github.com/ibm-cds-labs/pipes/wiki/How-to-monitor-dataWorks-activities-that-were-started-by-Simple-Data-Pipe)
  * [How to troubleshoot pipe run issues](https://github.com/ibm-cds-labs/pipes/wiki/How-to-analyze-your-pipe-runs-with-Bunyan)
+ * [How to troubleshoot deployment issues](https://github.com/ibm-cds-labs/pipes/wiki/How-to-troubleshoot-deployment-issues)
 
 ###Introduction to simple data pipes for salesforce.com
  * [Tutorial: Analyzing Salesforce Data with Looker](https://developer.ibm.com/clouddataservices/simple-data-pipe/)
