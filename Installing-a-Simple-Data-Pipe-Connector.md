@@ -1,5 +1,3 @@
-# Installing a Simple Data Pipe Connector
-
 ### Introduction
 
 The [Simple Data Pipe](https://developer.ibm.com/clouddataservices/simple-data-pipe/) example application includes connectors for a couple data sources. However, additional connectors (e.g., [Reddit AMA](https://github.com/ibm-cds-labs/pipes.connector.reddit), [SugarCRM](https://github.com/ibm-cds-labs/pipes.connector.sugarcrm)) are available to add into the Simple Data Pipe. If a particular connector cannot be found it is also possible to [create custom connectors](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/) for specific data sources.
