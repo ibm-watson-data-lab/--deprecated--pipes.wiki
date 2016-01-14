@@ -13,7 +13,6 @@
  * [FAQ](https://github.com/ibm-cds-labs/pipes/wiki/stripe.com-connector-FAQ)
 
 ###How to develop your own connector for Simple Data Pipe
+ * [pipes-sdk for creating Simple Data Pipe custom connectors](https://github.com/ibm-cds-labs/pipes-sdk)
  * [Implementing a new connector using the high-level API](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/)
  * [Implementing a new connector using the low-level API](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-advanced/)
-
-
