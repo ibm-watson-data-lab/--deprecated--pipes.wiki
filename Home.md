@@ -1,5 +1,6 @@
 ###Introduction to Simple Data Pipe
  * [Simple Data Pipe](https://developer.ibm.com/clouddataservices/simple-data-pipe/)
+ * [Installing a connector](https://github.com/ibm-cds-labs/pipes/wiki/Installing-a-Simple-Data-Pipe-Connector)
  * [How to monitor the progress of DataWorks activities](https://github.com/ibm-cds-labs/pipes/wiki/How-to-monitor-dataWorks-activities-that-were-started-by-Simple-Data-Pipe)
  * [How to troubleshoot pipe run issues](https://github.com/ibm-cds-labs/pipes/wiki/How-to-analyze-your-pipe-runs-with-Bunyan)
  * [How to troubleshoot deployment issues](https://github.com/ibm-cds-labs/pipes/wiki/How-to-troubleshoot-deployment-issues)
