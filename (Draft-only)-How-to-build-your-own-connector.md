@@ -11,4 +11,4 @@ These approaches use the [pipes-sdk](https://github.com/ibm-cds-labs/pipes-sdk) 
 
 ### Resources
 
-See the Simple Data Pipe [landing page](https://developer.ibm.com/clouddataservices/simple-data-pipe) landing page for additional information.
+See the [Simple Data Pipe page](https://developer.ibm.com/clouddataservices/simple-data-pipe) for additional information.
