@@ -15,19 +15,22 @@ To update a Simple Data Pipe deployed in IBM Bluemix remotely. The application w
 
 1. Log into [IBM Bluemix](https://console.ng.bluemix.net/)
 2. Go into the Simple Data Pipe application Overview page
-3. Click on __EDIT CODE__ to launch the Web IDE.
+3. Go into the IBM Bluemix DevOps Services Web IDE  
 
-    If you don't see **EDIT CODE** click **ADD GIT**.
+	* If present, click on __EDIT CODE__ in the Overview page to launch the Web IDE
+	* Else, log into [IBM Bluemix DevOps Services](https://hub.jazz.net/) and go into the Simple Data Pipe project  
 
-4. Click on __package.json__
-5. Edit the __[package.json](https://docs.npmjs.com/files/package.json)__ to add the connector to the _dependencies_ list. For example:
-	
+4. Once in IBM Bluemix DevOps Services, click on __EDIT CODE__ to enable live edit
+5. Click on __package.json__
+6. Edit the __[package.json](https://docs.npmjs.com/files/package.json)__ to add the connector to the _dependencies_ list. For example:  
+
 	```
 	"pipes.connector.reddit": "https://github.com/ibm-cds-labs/pipes.connector.reddit.git"
 	```
+	_Note_: Be sure to follow proper JSON syntax when editing __package.json__  
 	
-6. Save the changes ( __> File > Save__ with the Web IDE)
-7. Click on the __Deploy the App__ button (_right arrow_)
+7. Save the changes ( __> File > Save__ with the Web IDE)
+8. Click on the __Deploy the App__ button (_right arrow_)
 
 The application will be rebuild and deployed. Once deployed, Simple Data Pipe shoud now include the new connector.
 
@@ -61,3 +64,5 @@ Once completed, the updated Simple Data Pipe should be available within IBM Blue
 ### Conclusion
 
 Additional Connectors can easily be added as needed to the Simple Data Pipe using either of the above approaches. For the connectors to be properly recognized and made usable within the Simple Data they will need to makes use of the [pipes-sdk](https://github.com/ibm-cds-labs/pipes-sdk) Connector API.
+
+See the [Simple Data Pipe GitHub repo](https://github.com/ibm-cds-labs/pipes), the [pipes-sdk GitHub repo](https://github.com/ibm-cds-labs/pipes-sdk), and the [Simple Data Pipe landing page](https://developer.ibm.com/clouddataservices/simple-data-pipe) for additional information and resources.
