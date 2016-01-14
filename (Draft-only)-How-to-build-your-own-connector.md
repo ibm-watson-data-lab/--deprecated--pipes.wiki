@@ -1,27 +1,14 @@
-Simple Data Pipes includes two sample connectors, which you can use as a template to build your own connector. 
+# Creating Your Own Simple Data Pipe Connector
 
-### Exploring the sample connector
+### Introduction
 
-**To enable the sample connector**
- 1. Clone this repository.  
- 2. Navigate to the `connector_templates` directory.   
- 3. Copy the `SampleConnector` directory to the `server\connectors` directory.  
- 4. Deploy the Simple Data Pipe application to Bluemix as described in the [readme](https://github.com/ibm-cds-labs/pipes/blob/master/README.md):
+The [Simple Data Pipe](https://developer.ibm.com/clouddataservices/simple-data-pipe/) application includes connectors for multiple data sources as well as the ability to implement your own connector. For creating your own connector, choose between two approaches:
 
-  ````
-   cf create-service cloudantNoSQLDB Shared pipes-cloudant-service
-   cf create-service dashDB Entry pipes-dashdb-service
-   cf create-service DataWorks free pipes-dataworks-service
-   cf push
-  ````
+* [Implementing a new connector using the high-level API](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/)
+* [Implementing a new connector using the low-level API](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-advanced/)
 
-**To explore the sample connector**
- 1. Open the Simple Data Pipe web console.
- 2. Create a new SampleConnector-based pipe.  
- 3. In the _connect_ tab enter any string for _consumer key_ and _consumer secret_.   
+These approaches use the [pipes-sdk](https://github.com/ibm-cds-labs/pipes-sdk) and extend the [connector.js](https://github.com/ibm-cds-labs/pipes-sdk/blob/master/lib/connectors/connector.js) and [connectorExt.js](https://github.com/ibm-cds-labs/pipes-sdk/blob/master/lib/connectors/connectorExt.js) respectively.
 
-### Building your own connector
+### Resources
 
-**To build your own connector based on the sample**  
-
-
+See the Simple Data Pipe [landing page](https://developer.ibm.com/clouddataservices/simple-data-pipe) landing page for additional information.
