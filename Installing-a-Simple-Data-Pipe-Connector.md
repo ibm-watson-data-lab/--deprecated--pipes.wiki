@@ -1,0 +1,65 @@
+# Installing a Simple Data Pipe Connector
+
+### Introduction
+
+The [Simple Data Pipe](https://developer.ibm.com/clouddataservices/simple-data-pipe/) example application includes connectors for a couple data sources. However, additional connectors (e.g., [Reddit AMA](https://github.com/ibm-cds-labs/pipes.connector.reddit), [SugarCRM](https://github.com/ibm-cds-labs/pipes.connector.sugarcrm)) are available to add into the Simple Data Pipe. If a particular connector cannot be found it is also possible to [create custom connectors](https://developer.ibm.com/clouddataservices/create-your-own-cloud-etl-connector-easy/) for specific data sources.
+
+Once the desired connector is found or created, installing it into the Simple Dat Pipe is straightforward. This tutorial will step through how to install a connector into a deployment of Simple Data Pipe.
+
+Depending on the Simple Data Pipe environment, there are two options for installation a connector:
+
+* The __remote edit approach__ where updates are made directly in the IBM Bluemix DevOps Services Web IDE then deployed.
+* The __local edit approach__ where updates are made locally then pushed and deployed to the IBM Bluemix environment.
+
+### Installing a Connector Remotely
+
+To update a Simple Data Pipe deployed in IBM Bluemix remotely. The application would need to have been cloned and available in the Git repository that is part of IBM Bluemix DevOps Services. This is the case, if installation of the Simple Data Pipe was done via the __Deploy to Bluemix__ button. To install a connector in this scenario:
+
+1. Log into [IBM Bluemix](https://console.ng.bluemix.net/)
+2. Go into the Simple Data Pipe application Overview page
+3. Click on __EDIT CODE__ to launch the Web IDE.
+
+    If you don't see **EDIT CODE** click **ADD GIT**.
+
+4. Click on __package.json__
+5. Edit the __[package.json](https://docs.npmjs.com/files/package.json)__ to add the connector to the _dependencies_ list. For example:
+	
+	```
+	"pipes.connector.reddit": "https://github.com/ibm-cds-labs/pipes.connector.reddit.git"
+	```
+	
+6. Save the changes ( __> File > Save__ with the Web IDE)
+7. Click on the __Deploy the App__ button (_right arrow_)
+
+The application will be rebuild and deployed. Once deployed, Simple Data Pipe shoud now include the new connector.
+
+### Installing a Connector From Local
+
+A Simple Data Pipe deployed in IBM Bluemix which does not include a Git repository that is part of IBM Bluemix DevOps Services requires a local [clone](https://help.github.com/articles/cloning-a-repository/) of the [Simple Data Pipe](https://github.com/ibm-cds-labs/pipes) repository. The [Cloud Foundry command line interface](https://github.com/cloudfoundry/cli/releases) is also required. To install a connector in this scenario:
+
+From a command line
+
+1. Switch into Simple Data Pipe repository directory: `cd pipes`
+2. Install the connector with __[npm](https://docs.npmjs.com/cli/install)__. For example:
+	
+	```
+	npm install https://github.com/ibm-cds-labs/pipes.connector.reddit.git
+	```
+
+3. Log into Bluemix with the appropriate _[org]_ and _[space]_:
+
+	```
+	cf login -a https://api.ng.bluemix.net -o [org] -s [space]
+	```
+
+4. Push the Simple Data Pipe application:
+
+	```
+	cf push -f manifest.yml
+	```
+
+Once completed, the updated Simple Data Pipe should be available within IBM Bluemix with the new connector.
+
+### Conclusion
+
+Additional Connectors can easily be added as needed to the Simple Data Pipe using either of the above approaches. For the connectors to be properly recognized and made usable within the Simple Data they will need to makes use of the [pipes-sdk](https://github.com/ibm-cds-labs/pipes-sdk) Connector API.
