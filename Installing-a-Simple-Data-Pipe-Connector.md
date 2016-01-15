@@ -47,7 +47,7 @@ From a command line
 	```
 	npm install https://github.com/ibm-cds-labs/pipes.connector.reddit.git
 	```
-	or with a local connector:
+	or with a local connector (for local development):
 	```
 	npm link [connectorPath]/pipes.connector.reddit
 	```
