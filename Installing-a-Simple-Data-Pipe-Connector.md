@@ -51,6 +51,8 @@ From a command line
 	npm link [connectorPath]/pipes.connector.reddit
 	```
 	where __[connectorPath]__ is the path to the connector
+	
+	Using `npm link` adds a symlink in the _pipes/nodes\_modules_ directory. This allows for updates to the connector to be immediately available in Simple Data Pipe. Alternatively, `npm install` can be used to install a copy of the connector in Simple Data Pipe but, when changing the connector `npm install` will need to be re-run so the update can be picked up.
 
 3. Log into Bluemix with the appropriate _[org]_ and _[space]_:
 
