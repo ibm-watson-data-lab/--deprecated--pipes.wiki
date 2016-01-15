@@ -41,11 +41,16 @@ A Simple Data Pipe deployed in IBM Bluemix which does not include a Git reposito
 From a command line
 
 1. Switch into Simple Data Pipe repository directory: `cd pipes`
-2. Install the connector with __[npm](https://docs.npmjs.com/cli/install)__. For example:
-	
+2. Install the connector with __[npm](https://docs.npmjs.com/cli/install)__.
+	For example, with a connector in Github:
 	```
 	npm install https://github.com/ibm-cds-labs/pipes.connector.reddit.git
 	```
+	or for a local connector:
+	```
+	npm link [connectorPath]/pipes.connector.reddit
+	```
+	where __[connectorPath]__ is the path to the connector
 
 3. Log into Bluemix with the appropriate _[org]_ and _[space]_:
 
