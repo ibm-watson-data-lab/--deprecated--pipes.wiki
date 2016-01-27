@@ -69,6 +69,21 @@ From a command line
 
 Once completed, the updated Simple Data Pipe should be available within IBM Bluemix with the new connector.
 
+### Troubleshooting
+
+##### Connector does not install
+
+* Check `npm install` output for errors or warnings
+* Confirm connector url is correct
+* Confirm the connector's `package.json` includes the parameter `"pipes-connector-name"`
+
+##### Connector not available in Simple Data Pipes UI  
+
+* Check browser for JavaScript errors
+* Check development environment console for errors when starting Simple Data Pipe
+* Confirm connector JavaScript file name is `index.js`
+* Confirm connector code is present under _/pipes/node\_modules_
+
 ### Conclusion
 
 Additional Connectors can easily be added as needed to the Simple Data Pipe using either of the above approaches. For the connectors to be properly recognized and made usable within the Simple Data they will need to makes use of the [pipes-sdk](https://github.com/ibm-cds-labs/pipes-sdk) Connector API.
