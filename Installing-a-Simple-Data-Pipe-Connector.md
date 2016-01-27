@@ -75,7 +75,7 @@ Once completed, the updated Simple Data Pipe should be available within IBM Blue
 
 * Check `npm install` output for errors or warnings
 * Confirm connector url is correct
-* Confirm the connector's `package.json` includes the parameter `"pipes-connector-name"`
+* Confirm the connector's `package.json` includes the parameter `pipes-connector-name`
 
 ##### Connector not available in Simple Data Pipes UI  
 
